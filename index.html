@@ -66,6 +66,110 @@
 
         /* Streak fire effect */
         .streak-fire { text-shadow: 0 0 10px #ff6b35, 0 0 20px #ff6b35; }
+
+        /* Responsive container */
+        .responsive-container {
+            max-width: 28rem; /* mobile */
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .responsive-container {
+                max-width: 42rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .responsive-container {
+                max-width: 56rem;
+            }
+        }
+        @media (min-width: 1280px) {
+            .responsive-container {
+                max-width: 72rem;
+            }
+        }
+
+        /* Responsive grid for buttons */
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            .button-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .button-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Responsive flashcard */
+        .flashcard-container {
+            aspect-ratio: 4/5;
+        }
+        @media (min-width: 768px) {
+            .flashcard-container {
+                aspect-ratio: 16/9;
+                max-height: 400px;
+            }
+        }
+
+        /* Responsive memory grid */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            .memory-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .memory-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        /* Responsive quiz options */
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            .quiz-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Responsive header */
+        .header-grid {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            .header-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                align-items: start;
+            }
+        }
+
+        /* Responsive stats */
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        @media (min-width: 768px) {
+            .stats-grid {
+                gap: 2rem;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen dark-transition">
@@ -343,26 +447,26 @@
 
         const StatsBar = ({ stats, darkMode }) => {
             return (
-                <div className={`flex justify-between items-center p-3 rounded-xl mb-4 ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
-                    <div className="flex items-center gap-2">
-                        <span className={`text-2xl ${stats.streak >= 3 ? 'streak-fire animate-pulse' : ''}`}>🔥</span>
+                <div className={`stats-grid items-center p-4 rounded-xl mb-4 ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
+                    <div className="flex items-center gap-2 md:gap-3">
+                        <span className={`text-2xl md:text-3xl ${stats.streak >= 3 ? 'streak-fire animate-pulse' : ''}`}>🔥</span>
                         <div>
-                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>רצף</div>
-                            <div className="font-bold">{stats.streak} ימים</div>
+                            <div className={`text-xs md:text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>רצף</div>
+                            <div className="font-bold md:text-lg">{stats.streak} ימים</div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-2xl">🪙</span>
+                    <div className="flex items-center gap-2 md:gap-3">
+                        <span className="text-2xl md:text-3xl">🪙</span>
                         <div>
-                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>מטבעות</div>
-                            <div className="font-bold">{stats.coins}</div>
+                            <div className={`text-xs md:text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>מטבעות</div>
+                            <div className="font-bold md:text-lg">{stats.coins}</div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-2xl">⭐</span>
+                    <div className="flex items-center gap-2 md:gap-3">
+                        <span className="text-2xl md:text-3xl">⭐</span>
                         <div>
-                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>נכונות</div>
-                            <div className="font-bold">{stats.totalCorrect}</div>
+                            <div className={`text-xs md:text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>נכונות</div>
+                            <div className="font-bold md:text-lg">{stats.totalCorrect}</div>
                         </div>
                     </div>
                 </div>
@@ -990,7 +1094,7 @@
             );
 
             const renderMenu = () => (
-                <div className={`max-w-md mx-auto p-4 animate-slide-up pb-10 ${darkMode ? 'text-white' : ''}`}>
+                <div className={`responsive-container p-4 animate-slide-up pb-10 ${darkMode ? 'text-white' : ''}`}>
                     {/* Header with settings */}
                     <div className="flex justify-between items-center mb-4">
                         <button onClick={() => setDarkMode(!darkMode)} className={`p-2 rounded-full ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
@@ -1001,22 +1105,26 @@
                         </button>
                     </div>
 
-                    {/* Countdown */}
-                    <div className="mb-4">
-                        <ExamCountdown />
+                    {/* Header section - responsive grid on larger screens */}
+                    <div className="header-grid mb-4">
+                        {/* Countdown */}
+                        <div className="mb-4 md:mb-0">
+                            <ExamCountdown />
+                        </div>
+
+                        {/* Title card */}
+                        <header className="text-center">
+                            <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-3xl p-6 shadow-xl border-b-4 ${darkMode ? 'border-gray-700' : 'border-blue-200'} h-full flex flex-col justify-center`}>
+                                <h1 className="text-3xl lg:text-4xl font-bold text-blue-600 mb-2">מתכוננים למבחן! 🏫</h1>
+                                <p className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-medium text-lg`}>Unit 1: At School</p>
+                            </div>
+                        </header>
                     </div>
 
                     {/* Stats bar */}
                     <StatsBar stats={stats} darkMode={darkMode} />
 
-                    <header className="text-center mb-4">
-                        <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-3xl p-6 shadow-xl border-b-4 ${darkMode ? 'border-gray-700' : 'border-blue-200'}`}>
-                            <h1 className="text-3xl font-bold text-blue-600 mb-2">מתכוננים למבחן! 🏫</h1>
-                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-medium`}>Unit 1: At School</p>
-                        </div>
-                    </header>
-
-                    <div className="flex gap-2 mb-4">
+                    <div className="flex gap-2 mb-6">
                         <button onClick={() => setMode('add-words')} className={`flex-1 ${darkMode ? 'bg-yellow-900/30 text-yellow-400 border-yellow-800' : 'bg-yellow-100 text-yellow-700 border-yellow-200'} font-bold py-3 rounded-xl border-2 flex justify-center items-center gap-2 hover:opacity-80 transition-colors`}>
                             <span>➕</span>
                             <span>הוסיפי מילים</span>
@@ -1027,58 +1135,71 @@
                         </button>
                     </div>
 
-                    <div className="space-y-3">
-                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1`}>שלב 1: לומדים 📚</div>
-                        <button onClick={() => startGame('flashcards', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-blue-50 border-blue-100'} text-blue-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">📚 כל המילים</span>
-                            <span className="text-2xl">👀</span>
-                        </button>
-                        <button onClick={() => startGame('flashcards', 'extras')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-orange-50 border-orange-100'} text-orange-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">✨ מספרים וצבעים</span>
-                            <span className="text-2xl">🎨</span>
-                        </button>
-                        <button onClick={() => startGame('flashcards', 'phrases')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-purple-50 border-purple-100'} text-purple-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">💬 ביטויים ומשפטים</span>
-                            <span className="text-2xl">🗣️</span>
-                        </button>
-
-                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1 mt-4`}>שלב 2: משחקים 🎮</div>
-                        <button onClick={() => startGame('matching', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-green-50 border-green-100'} text-green-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">🧩 משחק התאמה</span>
-                            <span className="text-2xl">👆</span>
-                        </button>
-                        <button onClick={() => startGame('memory', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-pink-50 border-pink-100'} text-pink-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">🧠 משחק הזיכרון</span>
-                            <span className="text-2xl">🃏</span>
-                        </button>
-                        <button onClick={() => startGame('scramble', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-teal-50 border-teal-100'} text-teal-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">🔤 סידור אותיות</span>
-                            <span className="text-2xl">✍️</span>
-                        </button>
-                        <button onClick={() => startGame('typing', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-cyan-50 border-cyan-100'} text-cyan-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">⌨️ הקלדה (כתיבה)</span>
-                            <span className="text-2xl">💻</span>
-                        </button>
-                        <button onClick={() => { startGame('listening', 'all'); }} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-indigo-50 border-indigo-100'} text-indigo-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
-                            <span className="text-lg">👂 משחק שמיעה</span>
-                            <span className="text-2xl">🔊</span>
-                        </button>
-
-                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1 mt-4`}>שלב 3: נבחנים 🏆</div>
-                        <button onClick={() => startGame('quiz', 'all')} className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-blue-200 flex items-center justify-between transition-all active:scale-95">
-                            <span className="text-lg">📝 בחן את עצמך</span>
-                            <span className="text-2xl">✨</span>
-                        </button>
-                        <button onClick={() => startGame('timer', 'all')} className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-red-200 flex items-center justify-between transition-all active:scale-95">
-                            <span className="text-lg">⏱️ נגד השעון (60 שניות)</span>
-                            <span className="text-2xl">🚀</span>
-                        </button>
-                        {Object.keys(stats.wordStats).some(w => (stats.wordStats[w].wrong || 0) > (stats.wordStats[w].correct || 0)) && (
-                            <button onClick={() => startGame('quiz', 'difficult')} className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-purple-200 flex items-center justify-between transition-all active:scale-95">
-                                <span className="text-lg">🎯 תרגול מילים קשות</span>
-                                <span className="text-2xl">💪</span>
+                    {/* Learning section */}
+                    <div className="mb-6">
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-3`}>שלב 1: לומדים 📚</div>
+                        <div className="button-grid">
+                            <button onClick={() => startGame('flashcards', 'all')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-blue-50 border-blue-100'} text-blue-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">📚 כל המילים</span>
+                                <span className="text-2xl">👀</span>
                             </button>
-                        )}
+                            <button onClick={() => startGame('flashcards', 'extras')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-orange-50 border-orange-100'} text-orange-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">✨ מספרים וצבעים</span>
+                                <span className="text-2xl">🎨</span>
+                            </button>
+                            <button onClick={() => startGame('flashcards', 'phrases')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-purple-50 border-purple-100'} text-purple-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">💬 ביטויים ומשפטים</span>
+                                <span className="text-2xl">🗣️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Games section */}
+                    <div className="mb-6">
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-3`}>שלב 2: משחקים 🎮</div>
+                        <div className="button-grid">
+                            <button onClick={() => startGame('matching', 'all')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-green-50 border-green-100'} text-green-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">🧩 משחק התאמה</span>
+                                <span className="text-2xl">👆</span>
+                            </button>
+                            <button onClick={() => startGame('memory', 'all')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-pink-50 border-pink-100'} text-pink-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">🧠 משחק הזיכרון</span>
+                                <span className="text-2xl">🃏</span>
+                            </button>
+                            <button onClick={() => startGame('scramble', 'all')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-teal-50 border-teal-100'} text-teal-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">🔤 סידור אותיות</span>
+                                <span className="text-2xl">✍️</span>
+                            </button>
+                            <button onClick={() => startGame('typing', 'all')} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-cyan-50 border-cyan-100'} text-cyan-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">⌨️ הקלדה (כתיבה)</span>
+                                <span className="text-2xl">💻</span>
+                            </button>
+                            <button onClick={() => { startGame('listening', 'all'); }} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-indigo-50 border-indigo-100'} text-indigo-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                                <span className="text-lg">👂 משחק שמיעה</span>
+                                <span className="text-2xl">🔊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Quiz section */}
+                    <div>
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-3`}>שלב 3: נבחנים 🏆</div>
+                        <div className="button-grid">
+                            <button onClick={() => startGame('quiz', 'all')} className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-blue-200 flex items-center justify-between transition-all active:scale-95">
+                                <span className="text-lg">📝 בחן את עצמך</span>
+                                <span className="text-2xl">✨</span>
+                            </button>
+                            <button onClick={() => startGame('timer', 'all')} className="bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-red-200 flex items-center justify-between transition-all active:scale-95">
+                                <span className="text-lg">⏱️ נגד השעון (60 שניות)</span>
+                                <span className="text-2xl">🚀</span>
+                            </button>
+                            {Object.keys(stats.wordStats).some(w => (stats.wordStats[w].wrong || 0) > (stats.wordStats[w].correct || 0)) && (
+                                <button onClick={() => startGame('quiz', 'difficult')} className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-purple-200 flex items-center justify-between transition-all active:scale-95">
+                                    <span className="text-lg">🎯 תרגול מילים קשות</span>
+                                    <span className="text-2xl">💪</span>
+                                </button>
+                            )}
+                        </div>
                     </div>
                 </div>
             );
@@ -1086,7 +1207,7 @@
             const renderFlashcards = () => {
                 const item = activeList[currentIndex];
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <span className={`${darkMode ? 'bg-blue-900 text-blue-300' : 'bg-blue-100 text-blue-800'} px-3 py-1 rounded-full text-sm font-bold`}>{currentIndex + 1} / {activeList.length}</span>
@@ -1116,12 +1237,12 @@
 
             const renderMemory = () => {
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <span className={`${darkMode ? 'bg-pink-900 text-pink-300' : 'bg-pink-100 text-pink-800'} px-3 py-1 rounded-full text-sm font-bold`}>זוגות: {solvedMemoryCards.length}/{memoryCards.length / 2}</span>
                         </div>
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="memory-grid">
                             {memoryCards.map((card, idx) => {
                                 const isFlipped = flippedCards.includes(card.id) || solvedMemoryCards.includes(card.matchId);
                                 const isSolved = solvedMemoryCards.includes(card.matchId);
@@ -1148,7 +1269,7 @@
             const renderScramble = () => {
                 const item = activeList[currentIndex];
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <span className={`${darkMode ? 'bg-orange-900 text-orange-300' : 'bg-orange-100 text-orange-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
@@ -1199,7 +1320,7 @@
             const renderTyping = () => {
                 const item = activeList[currentIndex];
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <span className={`${darkMode ? 'bg-cyan-900 text-cyan-300' : 'bg-cyan-100 text-cyan-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
@@ -1247,7 +1368,7 @@
                 const options = [...otherWords, item].sort(() => Math.random() - 0.5);
 
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <span className={`${darkMode ? 'bg-indigo-900 text-indigo-300' : 'bg-indigo-100 text-indigo-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
@@ -1265,7 +1386,7 @@
                             <p className={`mt-4 text-sm ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>לחצי להשמעה חוזרת</p>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-3">
+                        <div className="quiz-options">
                             {options.map((opt, idx) => (
                                 <button
                                     key={idx}
@@ -1283,7 +1404,7 @@
 
             const renderMatching = () => {
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <h2 className="text-xl font-bold text-green-700">התאמות: {matchedPairs.length}/{matchingItems.eng.length}</h2>
@@ -1318,7 +1439,7 @@
                 const options = [...otherWords, item].sort(() => Math.random() - 0.5);
 
                 return (
-                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                    <div className={`min-h-screen flex flex-col p-4 responsive-container ${darkMode ? 'text-white' : ''}`}>
                         <div className="flex justify-between items-center mb-4">
                             <button onClick={() => { if(timerRef.current) clearInterval(timerRef.current); setMode('menu'); }} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
                             <div className="flex items-center gap-2">
@@ -1337,7 +1458,7 @@
                             <h2 className="english-text text-4xl font-bold text-indigo-600 mb-4">{item.english}</h2>
                             <button onClick={() => speak(item.english)} className={`inline-block p-2 ${darkMode ? 'bg-indigo-900 text-indigo-300' : 'bg-indigo-50 text-indigo-400'} rounded-full`}>🔊 השמעה</button>
                         </div>
-                        <div className="grid grid-cols-1 gap-3">
+                        <div className="quiz-options">
                             {options.map((opt, idx) => (
                                 <button key={idx} onClick={() => handleMultipleChoice(opt.hebrew)} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700 hover:border-indigo-500' : 'bg-white hover:bg-indigo-50 border-transparent hover:border-indigo-300'} p-4 rounded-xl font-bold text-lg ${darkMode ? 'text-gray-200' : 'text-gray-700'} shadow-sm border-2 transition-all text-right`}>{opt.hebrew}</button>
                             ))}
