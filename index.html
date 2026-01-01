@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>תרגול אנגלית - יחידה 1: At School 🏫</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-in': 'bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'shake': 'shake 0.4s ease-in-out',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'confetti': 'confetti 1s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { font-family: 'Rubik', sans-serif; touch-action: manipulation; }
+        .english-text { font-family: 'Varela Round', sans-serif; }
+
+        @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); } 50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(-100px) rotate(720deg); opacity: 0; } }
+
+        .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .animate-slide-up { animation: slide-up 0.5s ease-out; }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        /* Memory Card Flip Effect */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Progress bar animation */
+        .progress-bar { transition: width 0.5s ease-out; }
+
+        /* Dark mode transitions */
+        .dark-transition { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+
+        /* Streak fire effect */
+        .streak-fire { text-shadow: 0 0 10px #ff6b35, 0 0 20px #ff6b35; }
+    </style>
+</head>
+<body class="min-h-screen dark-transition">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, createContext, useContext } = React;
+
+        // --- SOUND EFFECTS ---
+        const sounds = {
+            correct: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    o.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    o.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    g.gain.setValueAtTime(0.3, ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    o.start(ctx.currentTime);
+                    o.stop(ctx.currentTime + 0.4);
+                } catch(e) {}
+            },
+            wrong: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(200, ctx.currentTime);
+                    o.frequency.setValueAtTime(150, ctx.currentTime + 0.15);
+                    g.gain.setValueAtTime(0.3, ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    o.start(ctx.currentTime);
+                    o.stop(ctx.currentTime + 0.3);
+                } catch(e) {}
+            },
+            click: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(800, ctx.currentTime);
+                    g.gain.setValueAtTime(0.1, ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.05);
+                    o.start(ctx.currentTime);
+                    o.stop(ctx.currentTime + 0.05);
+                } catch(e) {}
+            },
+            achievement: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, i) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.15);
+                        g.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.15);
+                        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.3);
+                        o.start(ctx.currentTime + i * 0.15);
+                        o.stop(ctx.currentTime + i * 0.15 + 0.3);
+                    });
+                } catch(e) {}
+            },
+            coin: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.type = 'square';
+                    o.frequency.setValueAtTime(987.77, ctx.currentTime);
+                    o.frequency.setValueAtTime(1318.51, ctx.currentTime + 0.1);
+                    g.gain.setValueAtTime(0.1, ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+                    o.start(ctx.currentTime);
+                    o.stop(ctx.currentTime + 0.2);
+                } catch(e) {}
+            }
+        };
+
+        // --- DATA SECTION ---
+        const baseWords = [
+            { english: 'friend', hebrew: 'חבר / חברה', category: 'part1' },
+            { english: 'grade', hebrew: 'כיתה (שכבה)', category: 'part1' },
+            { english: 'house', hebrew: 'בית', category: 'part1' },
+            { english: 'new', hebrew: 'חדש', category: 'part1' },
+            { english: 'school', hebrew: 'בית ספר', category: 'part1' },
+            { english: 'teacher', hebrew: 'מורה', category: 'part1' },
+            { english: 'town', hebrew: 'עיר קטנה', category: 'part1' },
+            { english: 'bird', hebrew: 'ציפור', category: 'part2' },
+            { english: 'brother', hebrew: 'אח', category: 'part2' },
+            { english: 'family', hebrew: 'משפחה', category: 'part2' },
+            { english: 'fly', hebrew: 'לעוף / זבוב', category: 'part2' },
+            { english: 'lesson', hebrew: 'שיעור', category: 'part2' },
+            { english: 'nice', hebrew: 'נחמד', category: 'part2' },
+            { english: 'sister', hebrew: 'אחות', category: 'part2' },
+            { english: 'talk', hebrew: 'לדבר', category: 'part2' },
+            { english: 'want', hebrew: 'לרצות', category: 'part2' },
+            { english: 'board', hebrew: 'לוח', category: 'part3' },
+            { english: 'book', hebrew: 'ספר', category: 'part3' },
+            { english: 'chair', hebrew: 'כיסא', category: 'part3' },
+            { english: 'eraser', hebrew: 'מחק', category: 'part3' },
+            { english: 'homework', hebrew: 'שיעורי בית', category: 'part3' },
+            { english: 'lunch', hebrew: 'ארוחת צהריים', category: 'part3' },
+            { english: 'need', hebrew: 'צריך', category: 'part3' },
+            { english: 'notebook', hebrew: 'מחברת', category: 'part3' },
+            { english: 'paper', hebrew: 'נייר', category: 'part3' },
+            { english: 'pencil', hebrew: 'עיפרון', category: 'part3' },
+            { english: 'address', hebrew: 'כתובת', category: 'part4' },
+            { english: 'food', hebrew: 'אוכל', category: 'part4' },
+            { english: 'me', hebrew: 'אני / אותי', category: 'part4' },
+            { english: 'meet', hebrew: 'לפגוש', category: 'part4' },
+            { english: 'phone number', hebrew: 'מספר טלפון', category: 'part4' },
+            { english: 'please', hebrew: 'בבקשה', category: 'part4' },
+            { english: 'pupil', hebrew: 'תלמיד', category: 'part4' },
+            { english: 'see', hebrew: 'לראות', category: 'part4' },
+            { english: 'write', hebrew: 'לכתוב', category: 'part4' },
+            { english: 'art', hebrew: 'אומנות', category: 'part5' },
+            { english: 'class', hebrew: 'כיתה', category: 'part5' },
+            { english: 'computer', hebrew: 'מחשב', category: 'part5' },
+            { english: 'day', hebrew: 'יום', category: 'part5' },
+            { english: 'happy', hebrew: 'שמח', category: 'part5' },
+            { english: 'learn', hebrew: 'ללמוד', category: 'part5' },
+            { english: 'math', hebrew: 'חשבון', category: 'part5' },
+            { english: 'music', hebrew: 'מוזיקה', category: 'part5' },
+            { english: 'sports', hebrew: 'ספורט', category: 'part5' },
+            { english: 'week', hebrew: 'שבוע', category: 'part5' },
+            { english: 'favorite', hebrew: 'אהוב', category: 'part5' },
+            { english: 'English', hebrew: 'אנגלית', category: 'part5' },
+            { english: 'thanks', hebrew: 'תודה', category: 'part4' },
+        ];
+
+        const commonExtras = [
+            { english: 'one', hebrew: 'אחת (1)', category: 'extras' },
+            { english: 'two', hebrew: 'שתיים (2)', category: 'extras' },
+            { english: 'three', hebrew: 'שלוש (3)', category: 'extras' },
+            { english: 'four', hebrew: 'ארבע (4)', category: 'extras' },
+            { english: 'five', hebrew: 'חמש (5)', category: 'extras' },
+            { english: 'six', hebrew: 'שש (6)', category: 'extras' },
+            { english: 'seven', hebrew: 'שבע (7)', category: 'extras' },
+            { english: 'eight', hebrew: 'שמונה (8)', category: 'extras' },
+            { english: 'nine', hebrew: 'תשע (9)', category: 'extras' },
+            { english: 'ten', hebrew: 'עשר (10)', category: 'extras' },
+            { english: 'red', hebrew: 'אדום', category: 'extras' },
+            { english: 'blue', hebrew: 'כחול', category: 'extras' },
+            { english: 'green', hebrew: 'ירוק', category: 'extras' },
+            { english: 'yellow', hebrew: 'צהוב', category: 'extras' },
+            { english: 'black', hebrew: 'שחור', category: 'extras' },
+            { english: 'white', hebrew: 'לבן', category: 'extras' },
+            { english: 'mom', hebrew: 'אמא', category: 'extras' },
+            { english: 'dad', hebrew: 'אבא', category: 'extras' },
+            { english: 'bag', hebrew: 'ילקוט / תיק', category: 'extras' },
+            { english: 'pen', hebrew: 'עט', category: 'extras' },
+            { english: 'ruler', hebrew: 'סרגל', category: 'extras' },
+            { english: 'glue', hebrew: 'דבק', category: 'extras' },
+            { english: 'scissors', hebrew: 'מספריים', category: 'extras' },
+        ];
+
+        const phrases = [
+            { english: 'Where do you live?', hebrew: 'איפה אתה גר?', answer: 'I live in...' },
+            { english: 'How old are you?', hebrew: 'בן כמה אתה?', answer: "I'm ... years old." },
+            { english: 'I go to ... School.', hebrew: 'אני הולך לבית ספר...', answer: null },
+            { english: 'Do you have ...?', hebrew: 'האם יש לך...?', answer: "I don't have." },
+            { english: "Let's go ...", hebrew: 'בוא נלך...', answer: null },
+            { english: "What's your name?", hebrew: 'מה שמך?', answer: 'My name is...' },
+            { english: "What's your address?", hebrew: 'מה הכתובת שלך?', answer: "It's ... Street." },
+            { english: "What's your favorite ...?", hebrew: 'מה ה... האהוב עליך?', answer: 'My favorite ... is ...' },
+            { english: "What's your phone number?", hebrew: 'מה מספר הטלפון שלך?', answer: "It's ..." },
+        ];
+
+        // Achievements definitions
+        const achievementsDef = [
+            { id: 'first_word', name: 'צעד ראשון', desc: 'למדת מילה ראשונה!', icon: '🌱', condition: (stats) => stats.totalCorrect >= 1 },
+            { id: 'ten_words', name: 'מתחילים להבין', desc: 'ענית נכון על 10 מילים', icon: '📚', condition: (stats) => stats.totalCorrect >= 10 },
+            { id: 'fifty_words', name: 'חצי מאה!', desc: 'ענית נכון על 50 מילים', icon: '🌟', condition: (stats) => stats.totalCorrect >= 50 },
+            { id: 'hundred_words', name: 'מאה אחוז!', desc: 'ענית נכון על 100 מילים', icon: '💯', condition: (stats) => stats.totalCorrect >= 100 },
+            { id: 'streak_3', name: 'רצף חם', desc: '3 ימים רצוף של תרגול', icon: '🔥', condition: (stats) => stats.streak >= 3 },
+            { id: 'streak_7', name: 'שבוע של הצלחה', desc: '7 ימים רצוף של תרגול', icon: '⚡', condition: (stats) => stats.streak >= 7 },
+            { id: 'perfect_game', name: 'מושלם!', desc: 'סיימת משחק בלי טעויות', icon: '👑', condition: (stats) => stats.perfectGames >= 1 },
+            { id: 'all_modes', name: 'מגוון', desc: 'שיחקת בכל סוגי המשחקים', icon: '🎮', condition: (stats) => stats.modesPlayed?.size >= 5 },
+            { id: 'night_owl', name: 'ינשוף לילה', desc: 'תרגלת אחרי 21:00', icon: '🦉', condition: (stats) => stats.nightOwl },
+            { id: 'early_bird', name: 'ציפור מוקדמת', desc: 'תרגלת לפני 7:00 בבוקר', icon: '🐦', condition: (stats) => stats.earlyBird },
+        ];
+
+        // --- CONTEXT ---
+        const AppContext = createContext();
+
+        // --- COMPONENTS ---
+
+        const ExamCountdown = () => {
+            const [timeLeft, setTimeLeft] = useState({});
+
+            useEffect(() => {
+                const examDate = new Date('2025-01-25T08:00:00');
+
+                const updateCountdown = () => {
+                    const now = new Date();
+                    const diff = examDate - now;
+
+                    if (diff <= 0) {
+                        setTimeLeft({ expired: true });
+                        return;
+                    }
+
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    setTimeLeft({ days, hours, minutes, seconds });
+                };
+
+                updateCountdown();
+                const interval = setInterval(updateCountdown, 1000);
+                return () => clearInterval(interval);
+            }, []);
+
+            if (timeLeft.expired) {
+                return (
+                    <div className="bg-gradient-to-r from-green-400 to-green-500 text-white p-3 rounded-xl text-center">
+                        <span className="text-lg font-bold">🎯 המבחן היום! בהצלחה!</span>
+                    </div>
+                );
+            }
+
+            const urgency = timeLeft.days <= 1 ? 'from-red-500 to-red-600' :
+                           timeLeft.days <= 3 ? 'from-orange-400 to-orange-500' :
+                           'from-blue-400 to-blue-500';
+
+            return (
+                <div className={`bg-gradient-to-r ${urgency} text-white p-4 rounded-xl shadow-lg`}>
+                    <div className="text-center mb-2">
+                        <span className="text-sm opacity-90">⏰ זמן שנותר למבחן</span>
+                    </div>
+                    <div className="flex justify-center gap-3">
+                        <div className="bg-white/20 rounded-lg px-3 py-2 text-center min-w-[60px]">
+                            <div className="text-2xl font-bold">{timeLeft.days || 0}</div>
+                            <div className="text-xs opacity-80">ימים</div>
+                        </div>
+                        <div className="bg-white/20 rounded-lg px-3 py-2 text-center min-w-[60px]">
+                            <div className="text-2xl font-bold">{timeLeft.hours || 0}</div>
+                            <div className="text-xs opacity-80">שעות</div>
+                        </div>
+                        <div className="bg-white/20 rounded-lg px-3 py-2 text-center min-w-[60px]">
+                            <div className="text-2xl font-bold">{timeLeft.minutes || 0}</div>
+                            <div className="text-xs opacity-80">דקות</div>
+                        </div>
+                        <div className="bg-white/20 rounded-lg px-3 py-2 text-center min-w-[60px]">
+                            <div className="text-2xl font-bold">{timeLeft.seconds || 0}</div>
+                            <div className="text-xs opacity-80">שניות</div>
+                        </div>
+                    </div>
+                    {timeLeft.days <= 3 && (
+                        <div className="text-center mt-2 text-sm animate-pulse">
+                            {timeLeft.days === 0 ? '😱 המבחן מחר!' : `💪 נשארו רק ${timeLeft.days} ימים!`}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const StatsBar = ({ stats, darkMode }) => {
+            return (
+                <div className={`flex justify-between items-center p-3 rounded-xl mb-4 ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
+                    <div className="flex items-center gap-2">
+                        <span className={`text-2xl ${stats.streak >= 3 ? 'streak-fire animate-pulse' : ''}`}>🔥</span>
+                        <div>
+                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>רצף</div>
+                            <div className="font-bold">{stats.streak} ימים</div>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <span className="text-2xl">🪙</span>
+                        <div>
+                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>מטבעות</div>
+                            <div className="font-bold">{stats.coins}</div>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <span className="text-2xl">⭐</span>
+                        <div>
+                            <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>נכונות</div>
+                            <div className="font-bold">{stats.totalCorrect}</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const AchievementPopup = ({ achievement, onClose }) => {
+            useEffect(() => {
+                sounds.achievement();
+                const timer = setTimeout(onClose, 3000);
+                return () => clearTimeout(timer);
+            }, [onClose]);
+
+            return (
+                <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+                    <div className="bg-gradient-to-br from-yellow-400 to-orange-500 text-white px-8 py-6 rounded-3xl shadow-2xl animate-bounce-in flex flex-col items-center">
+                        <span className="text-6xl mb-2 animate-float">{achievement.icon}</span>
+                        <span className="text-sm opacity-80">הישג חדש!</span>
+                        <span className="text-2xl font-bold">{achievement.name}</span>
+                        <span className="text-sm opacity-90 mt-1">{achievement.desc}</span>
+                    </div>
+                </div>
+            );
+        };
+
+        const FeedbackModal = ({ isCorrect, correctText, onClose, soundEnabled }) => {
+            useEffect(() => {
+                if (soundEnabled) {
+                    isCorrect ? sounds.correct() : sounds.wrong();
+                }
+                const timer = setTimeout(onClose, 1500);
+                return () => clearTimeout(timer);
+            }, [onClose, isCorrect, soundEnabled]);
+
+            if (isCorrect) {
+                const praises = ['מעולה!', 'כל הכבוד!', 'אלופה!', 'מצוין!', 'נכון מאוד!', 'Wow!', 'Great Job!', 'Perfect!', '🎯'];
+                const praise = praises[Math.floor(Math.random() * praises.length)];
+                return (
+                    <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+                        <div className="bg-green-500 text-white px-8 py-6 rounded-3xl shadow-2xl animate-bounce-in flex flex-col items-center">
+                            <span className="text-6xl mb-2">⭐</span>
+                            <span className="text-3xl font-bold">{praise}</span>
+                            <span className="text-lg mt-2">+10 🪙</span>
+                        </div>
+                    </div>
+                );
+            }
+            return (
+                <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+                    <div className="bg-red-500 text-white px-8 py-6 rounded-3xl shadow-2xl animate-bounce-in flex flex-col items-center">
+                        <span className="text-6xl mb-2">🤔</span>
+                        <span className="text-2xl font-bold mb-1">לא נורא, ננסה שוב!</span>
+                        <span className="text-lg bg-white/20 px-3 py-1 rounded-lg mt-2">{correctText}</span>
+                    </div>
+                </div>
+            );
+        };
+
+        const speak = (text) => {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/\.{2,}/g, ' ');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        };
+
+        const ProgressBar = ({ current, total, darkMode }) => {
+            const percentage = (current / total) * 100;
+            return (
+                <div className={`w-full h-2 rounded-full ${darkMode ? 'bg-gray-700' : 'bg-gray-200'} overflow-hidden`}>
+                    <div
+                        className="h-full bg-gradient-to-r from-blue-500 to-purple-500 progress-bar rounded-full"
+                        style={{ width: `${percentage}%` }}
+                    />
+                </div>
+            );
+        };
+
+        // --- MAIN APP ---
+        function App() {
+            const [mode, setMode] = useState('menu');
+            const [darkMode, setDarkMode] = useState(false);
+            const [soundEnabled, setSoundEnabled] = useState(true);
+            const [allWords, setAllWords] = useState([...baseWords]);
+            const [activeList, setActiveList] = useState([]);
+            const [score, setScore] = useState(0);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [feedback, setFeedback] = useState(null);
+            const [newAchievement, setNewAchievement] = useState(null);
+
+            // Stats state
+            const [stats, setStats] = useState({
+                totalCorrect: 0,
+                totalWrong: 0,
+                streak: 0,
+                lastPlayDate: null,
+                coins: 0,
+                perfectGames: 0,
+                achievements: [],
+                modesPlayed: new Set(),
+                wordStats: {}, // { word: { correct: 0, wrong: 0, lastSeen: Date } }
+                nightOwl: false,
+                earlyBird: false,
+            });
+
+            // Custom Words State
+            const [customWords, setCustomWords] = useState([]);
+            const [newEng, setNewEng] = useState('');
+            const [newHeb, setNewHeb] = useState('');
+
+            // Game states
+            const [showTranslation, setShowTranslation] = useState(false);
+            const [matchingItems, setMatchingItems] = useState({ eng: [], heb: [] });
+            const [selectedMatch, setSelectedMatch] = useState(null);
+            const [matchedPairs, setMatchedPairs] = useState([]);
+            const [memoryCards, setMemoryCards] = useState([]);
+            const [flippedCards, setFlippedCards] = useState([]);
+            const [solvedMemoryCards, setSolvedMemoryCards] = useState([]);
+            const [isCheckingMemory, setIsCheckingMemory] = useState(false);
+            const [scrambleLetters, setScrambleLetters] = useState([]);
+            const [userScrambleAnswer, setUserScrambleAnswer] = useState([]);
+            const [scrambleShake, setScrambleShake] = useState(false);
+            const [typingInput, setTypingInput] = useState('');
+            const [typingShake, setTypingShake] = useState(false);
+            const [gameErrors, setGameErrors] = useState(0);
+            const [timerMode, setTimerMode] = useState(false);
+            const [timeLeft, setTimeLeft] = useState(60);
+            const timerRef = useRef(null);
+
+            // Load saved data
+            useEffect(() => {
+                const savedCustom = localStorage.getItem('myCustomWords');
+                const savedStats = localStorage.getItem('libiStats');
+                const savedDarkMode = localStorage.getItem('darkMode');
+                const savedSound = localStorage.getItem('soundEnabled');
+
+                if (savedCustom) {
+                    const parsed = JSON.parse(savedCustom);
+                    setCustomWords(parsed);
+                    setAllWords([...baseWords, ...parsed]);
+                }
+
+                if (savedStats) {
+                    const parsed = JSON.parse(savedStats);
+                    parsed.modesPlayed = new Set(parsed.modesPlayed || []);
+
+                    // Check streak
+                    const today = new Date().toDateString();
+                    const lastPlay = parsed.lastPlayDate;
+                    if (lastPlay) {
+                        const lastDate = new Date(lastPlay);
+                        const diffDays = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+                        if (diffDays > 1) {
+                            parsed.streak = 0;
+                        }
+                    }
+                    setStats(parsed);
+                }
+
+                if (savedDarkMode === 'true') setDarkMode(true);
+                if (savedSound === 'false') setSoundEnabled(false);
+            }, []);
+
+            // Save stats
+            useEffect(() => {
+                const toSave = { ...stats, modesPlayed: Array.from(stats.modesPlayed) };
+                localStorage.setItem('libiStats', JSON.stringify(toSave));
+            }, [stats]);
+
+            // Dark mode effect
+            useEffect(() => {
+                if (darkMode) {
+                    document.documentElement.classList.add('dark');
+                    document.body.className = 'bg-gray-900 min-h-screen dark-transition';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.body.className = 'bg-gradient-to-br from-cyan-100 via-blue-100 to-indigo-100 min-h-screen dark-transition';
+                }
+                localStorage.setItem('darkMode', darkMode);
+            }, [darkMode]);
+
+            // Check for achievements
+            const checkAchievements = useCallback((newStats) => {
+                achievementsDef.forEach(ach => {
+                    if (!newStats.achievements.includes(ach.id) && ach.condition(newStats)) {
+                        setNewAchievement(ach);
+                        setStats(prev => ({
+                            ...prev,
+                            achievements: [...prev.achievements, ach.id],
+                            coins: prev.coins + 50
+                        }));
+                    }
+                });
+            }, []);
+
+            // Update streak on activity
+            const updateStreak = useCallback(() => {
+                const today = new Date().toDateString();
+                setStats(prev => {
+                    if (prev.lastPlayDate === today) return prev;
+
+                    const lastDate = prev.lastPlayDate ? new Date(prev.lastPlayDate) : null;
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+
+                    let newStreak = prev.streak;
+                    if (!lastDate || lastDate.toDateString() === yesterday.toDateString()) {
+                        newStreak = prev.streak + 1;
+                    } else if (lastDate.toDateString() !== today) {
+                        newStreak = 1;
+                    }
+
+                    // Check time-based achievements
+                    const hour = new Date().getHours();
+                    const nightOwl = hour >= 21 || prev.nightOwl;
+                    const earlyBird = hour < 7 || prev.earlyBird;
+
+                    return { ...prev, streak: newStreak, lastPlayDate: today, nightOwl, earlyBird };
+                });
+            }, []);
+
+            const addCustomWord = () => {
+                if (newEng && newHeb) {
+                    const newWord = { english: newEng, hebrew: newHeb, category: 'custom' };
+                    const updated = [...customWords, newWord];
+                    setCustomWords(updated);
+                    setAllWords([...baseWords, ...updated]);
+                    localStorage.setItem('myCustomWords', JSON.stringify(updated));
+                    setNewEng('');
+                    setNewHeb('');
+                    if (soundEnabled) sounds.click();
+                }
+            };
+
+            const removeCustomWord = (idx) => {
+                const updated = customWords.filter((_, i) => i !== idx);
+                setCustomWords(updated);
+                setAllWords([...baseWords, ...updated]);
+                localStorage.setItem('myCustomWords', JSON.stringify(updated));
+            };
+
+            const startGame = (gameMode, category = 'all') => {
+                updateStreak();
+                let list = [];
+                if (category === 'phrases') list = [...phrases];
+                else if (category === 'all') list = [...allWords];
+                else if (category === 'extras') list = [...commonExtras];
+                else if (category === 'difficult') {
+                    // Get words that user struggled with
+                    list = allWords.filter(w => {
+                        const ws = stats.wordStats[w.english];
+                        return ws && ws.wrong > ws.correct;
+                    });
+                    if (list.length < 5) list = [...allWords]; // fallback
+                }
+                else list = allWords.filter(w => w.category === category);
+
+                if (list.length === 0) list = [...allWords];
+
+                // Spaced repetition sorting - prioritize difficult words
+                list = list.sort((a, b) => {
+                    const statsA = stats.wordStats[a.english] || { correct: 0, wrong: 0 };
+                    const statsB = stats.wordStats[b.english] || { correct: 0, wrong: 0 };
+                    const scoreA = statsA.wrong - statsA.correct;
+                    const scoreB = statsB.wrong - statsB.correct;
+                    return scoreB - scoreA + (Math.random() - 0.5);
+                });
+
+                setActiveList(list);
+                setMode(gameMode);
+                setCurrentIndex(0);
+                setScore(0);
+                setShowTranslation(false);
+                setMatchedPairs([]);
+                setGameErrors(0);
+                setTypingInput('');
+
+                // Track mode played
+                setStats(prev => ({
+                    ...prev,
+                    modesPlayed: new Set([...prev.modesPlayed, gameMode])
+                }));
+
+                // Mode Specific Init
+                if (gameMode === 'matching') {
+                    const subset = list.slice(0, 6);
+                    setMatchingItems({
+                        eng: subset.map(i => ({...i, id: i.english})).sort(() => Math.random() - 0.5),
+                        heb: subset.map(i => ({...i, id: i.english})).sort(() => Math.random() - 0.5)
+                    });
+                } else if (gameMode === 'memory') {
+                    const subset = list.slice(0, 6);
+                    let cards = [];
+                    subset.forEach(item => {
+                        cards.push({ id: item.english + '-eng', content: item.english, type: 'eng', matchId: item.english });
+                        cards.push({ id: item.english + '-heb', content: item.hebrew, type: 'heb', matchId: item.english });
+                    });
+                    setMemoryCards(cards.sort(() => Math.random() - 0.5));
+                    setFlippedCards([]);
+                    setSolvedMemoryCards([]);
+                    setIsCheckingMemory(false);
+                } else if (gameMode === 'scramble') {
+                    initScramble(list[0]);
+                } else if (gameMode === 'timer') {
+                    setTimerMode(true);
+                    setTimeLeft(60);
+                    if (timerRef.current) clearInterval(timerRef.current);
+                    timerRef.current = setInterval(() => {
+                        setTimeLeft(prev => {
+                            if (prev <= 1) {
+                                clearInterval(timerRef.current);
+                                setMode('summary');
+                                return 0;
+                            }
+                            return prev - 1;
+                        });
+                    }, 1000);
+                }
+            };
+
+            const initScramble = (wordObj) => {
+                const letters = wordObj.english.split('').map((l, i) => ({ letter: l, id: i }));
+                const shuffled = [...letters].sort(() => Math.random() - 0.5);
+                setScrambleLetters(shuffled);
+                setUserScrambleAnswer([]);
+                setScrambleShake(false);
+            };
+
+            const recordAnswer = (word, isCorrect) => {
+                setStats(prev => {
+                    const newStats = {
+                        ...prev,
+                        totalCorrect: prev.totalCorrect + (isCorrect ? 1 : 0),
+                        totalWrong: prev.totalWrong + (isCorrect ? 0 : 1),
+                        coins: prev.coins + (isCorrect ? 10 : 0),
+                        wordStats: {
+                            ...prev.wordStats,
+                            [word]: {
+                                correct: (prev.wordStats[word]?.correct || 0) + (isCorrect ? 1 : 0),
+                                wrong: (prev.wordStats[word]?.wrong || 0) + (isCorrect ? 0 : 1),
+                                lastSeen: new Date().toISOString()
+                            }
+                        }
+                    };
+                    checkAchievements(newStats);
+                    return newStats;
+                });
+                if (isCorrect && soundEnabled) sounds.coin();
+            };
+
+            const handleMultipleChoice = (selectedHebrew) => {
+                const correct = activeList[currentIndex].hebrew;
+                const isCorrect = selectedHebrew === correct;
+                setFeedback({ correct: isCorrect, text: correct });
+                recordAnswer(activeList[currentIndex].english, isCorrect);
+
+                if (isCorrect) {
+                    speak(activeList[currentIndex].english);
+                    setScore(s => s + 1);
+                } else {
+                    setGameErrors(e => e + 1);
+                }
+
+                setTimeout(() => {
+                    setFeedback(null);
+                    if (currentIndex < activeList.length - 1) {
+                        setCurrentIndex(prev => prev + 1);
+                    } else {
+                        if (timerRef.current) clearInterval(timerRef.current);
+                        if (gameErrors === 0 && currentIndex > 0) {
+                            setStats(prev => ({ ...prev, perfectGames: prev.perfectGames + 1 }));
+                        }
+                        setMode('summary');
+                    }
+                }, 1500);
+            };
+
+            const handleMatch = (item, type) => {
+                if (matchedPairs.includes(item.id)) return;
+                if (type === 'eng') speak(item.english);
+                if (soundEnabled) sounds.click();
+
+                if (!selectedMatch) {
+                    setSelectedMatch({ item, type });
+                    return;
+                }
+                if (selectedMatch.type === type) {
+                    setSelectedMatch({ item, type });
+                    return;
+                }
+                if (selectedMatch.item.id === item.id) {
+                    setMatchedPairs([...matchedPairs, item.id]);
+                    setScore(s => s + 1);
+                    recordAnswer(item.english, true);
+                    setSelectedMatch(null);
+                    if (matchedPairs.length + 1 === matchingItems.eng.length) {
+                        setTimeout(() => setMode('summary'), 1000);
+                    }
+                } else {
+                    recordAnswer(item.english, false);
+                    setSelectedMatch(null);
+                }
+            };
+
+            const handleCardClick = (card) => {
+                if (isCheckingMemory || flippedCards.includes(card.id) || solvedMemoryCards.includes(card.matchId)) return;
+                if (card.type === 'eng') speak(card.content);
+                if (soundEnabled) sounds.click();
+
+                const newFlipped = [...flippedCards, card.id];
+                setFlippedCards(newFlipped);
+
+                if (newFlipped.length === 2) {
+                    setIsCheckingMemory(true);
+                    const card1 = memoryCards.find(c => c.id === newFlipped[0]);
+                    const card2 = card;
+                    if (card1.matchId === card2.matchId) {
+                        setScore(s => s + 1);
+                        recordAnswer(card1.matchId, true);
+                        setSolvedMemoryCards([...solvedMemoryCards, card1.matchId]);
+                        setFlippedCards([]);
+                        setIsCheckingMemory(false);
+                        if (solvedMemoryCards.length + 1 === memoryCards.length / 2) {
+                            setTimeout(() => setMode('summary'), 1500);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            setFlippedCards([]);
+                            setIsCheckingMemory(false);
+                        }, 1200);
+                    }
+                }
+            };
+
+            const handleScrambleLetterClick = (letterObj) => {
+                setUserScrambleAnswer([...userScrambleAnswer, letterObj]);
+                setScrambleLetters(scrambleLetters.filter(l => l.id !== letterObj.id));
+                if (soundEnabled) sounds.click();
+            };
+
+            const handleScrambleUndo = () => {
+                if (userScrambleAnswer.length === 0) return;
+                const last = userScrambleAnswer[userScrambleAnswer.length - 1];
+                setUserScrambleAnswer(userScrambleAnswer.slice(0, -1));
+                setScrambleLetters([...scrambleLetters, last]);
+            };
+
+            const checkScramble = () => {
+                const currentWord = activeList[currentIndex].english;
+                const userWord = userScrambleAnswer.map(l => l.letter).join('');
+                if (userWord.toLowerCase() === currentWord.toLowerCase()) {
+                    setFeedback({ correct: true, text: currentWord });
+                    speak(currentWord);
+                    setScore(s => s + 1);
+                    recordAnswer(currentWord, true);
+                    setTimeout(() => {
+                        setFeedback(null);
+                        if (currentIndex < activeList.length - 1) {
+                            const next = currentIndex + 1;
+                            setCurrentIndex(next);
+                            initScramble(activeList[next]);
+                        } else {
+                            setMode('summary');
+                        }
+                    }, 1500);
+                } else {
+                    setScrambleShake(true);
+                    recordAnswer(currentWord, false);
+                    speak("Try again");
+                    setTimeout(() => setScrambleShake(false), 500);
+                }
+            };
+
+            const checkTyping = () => {
+                const currentWord = activeList[currentIndex].english;
+                if (typingInput.toLowerCase().trim() === currentWord.toLowerCase()) {
+                    setFeedback({ correct: true, text: currentWord });
+                    speak(currentWord);
+                    setScore(s => s + 1);
+                    recordAnswer(currentWord, true);
+                    setTimeout(() => {
+                        setFeedback(null);
+                        setTypingInput('');
+                        if (currentIndex < activeList.length - 1) {
+                            setCurrentIndex(prev => prev + 1);
+                        } else {
+                            setMode('summary');
+                        }
+                    }, 1500);
+                } else {
+                    setTypingShake(true);
+                    setFeedback({ correct: false, text: currentWord });
+                    recordAnswer(currentWord, false);
+                    setTimeout(() => {
+                        setTypingShake(false);
+                        setFeedback(null);
+                    }, 1500);
+                }
+            };
+
+            const handleListening = (selectedHebrew) => {
+                const correct = activeList[currentIndex].hebrew;
+                const isCorrect = selectedHebrew === correct;
+                setFeedback({ correct: isCorrect, text: `${activeList[currentIndex].english} = ${correct}` });
+                recordAnswer(activeList[currentIndex].english, isCorrect);
+
+                if (isCorrect) {
+                    setScore(s => s + 1);
+                } else {
+                    setGameErrors(e => e + 1);
+                }
+
+                setTimeout(() => {
+                    setFeedback(null);
+                    if (currentIndex < activeList.length - 1) {
+                        setCurrentIndex(prev => prev + 1);
+                        setTimeout(() => speak(activeList[currentIndex + 1].english), 300);
+                    } else {
+                        setMode('summary');
+                    }
+                }, 1500);
+            };
+
+            // Start listening game with speech
+            useEffect(() => {
+                if (mode === 'listening' && currentIndex === 0) {
+                    setTimeout(() => speak(activeList[0]?.english), 500);
+                }
+            }, [mode]);
+
+            // --- RENDERERS ---
+
+            const renderAddWords = () => (
+                <div className={`max-w-md mx-auto p-4 animate-slide-up h-screen flex flex-col ${darkMode ? 'text-white' : ''}`}>
+                    <div className="flex justify-between items-center mb-6">
+                         <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                         <h2 className="text-xl font-bold text-blue-600">הוספת מילים</h2>
+                    </div>
+
+                    <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} p-4 rounded-2xl shadow-md mb-4`}>
+                        <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'} mb-2`}>חסרה מילה? הוסיפי אותה כאן:</p>
+                        <div className="flex gap-2 mb-2">
+                            <input type="text" value={newEng} onChange={e => setNewEng(e.target.value)} placeholder="אנגלית" className={`w-1/2 p-2 border rounded-lg text-left ${darkMode ? 'bg-gray-700 border-gray-600 text-white' : ''}`} dir="ltr" />
+                            <input type="text" value={newHeb} onChange={e => setNewHeb(e.target.value)} placeholder="עברית" className={`w-1/2 p-2 border rounded-lg ${darkMode ? 'bg-gray-700 border-gray-600 text-white' : ''}`} />
+                        </div>
+                        <button onClick={addCustomWord} disabled={!newEng || !newHeb} className="w-full bg-green-500 text-white py-2 rounded-lg font-bold disabled:opacity-50">➕ הוספה</button>
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto">
+                        <h3 className={`font-bold ${darkMode ? 'text-gray-300' : 'text-gray-700'} mb-2`}>המילים שלי ({customWords.length}):</h3>
+                        {customWords.length === 0 ? <p className={`${darkMode ? 'text-gray-500' : 'text-gray-400'} text-sm`}>עדיין לא הוספת מילים.</p> : (
+                            <div className="space-y-2">
+                                {customWords.map((word, i) => (
+                                    <div key={i} className={`flex justify-between items-center ${darkMode ? 'bg-gray-800' : 'bg-white'} p-3 rounded-xl shadow-sm border ${darkMode ? 'border-gray-700' : ''}`}>
+                                        <div>
+                                            <span className="font-bold text-blue-600 block text-left" dir="ltr">{word.english}</span>
+                                            <span className={`${darkMode ? 'text-gray-400' : 'text-gray-600'} text-sm`}>{word.hebrew}</span>
+                                        </div>
+                                        <button onClick={() => removeCustomWord(i)} className="text-red-400 px-2">🗑️</button>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+
+            const renderStats = () => (
+                <div className={`max-w-md mx-auto p-4 animate-slide-up h-screen flex flex-col ${darkMode ? 'text-white' : ''}`}>
+                    <div className="flex justify-between items-center mb-6">
+                        <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                        <h2 className="text-xl font-bold text-purple-600">📊 הסטטיסטיקות שלי</h2>
+                    </div>
+
+                    <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-2xl p-6 shadow-lg mb-4`}>
+                        <div className="grid grid-cols-2 gap-4 mb-6">
+                            <div className="text-center">
+                                <div className="text-4xl font-bold text-green-500">{stats.totalCorrect}</div>
+                                <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>תשובות נכונות</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="text-4xl font-bold text-red-400">{stats.totalWrong}</div>
+                                <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>תשובות שגויות</div>
+                            </div>
+                            <div className="text-center">
+                                <div className={`text-4xl font-bold ${stats.streak >= 3 ? 'text-orange-500 streak-fire' : 'text-orange-400'}`}>{stats.streak}</div>
+                                <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>ימים רצוף 🔥</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="text-4xl font-bold text-yellow-500">{stats.coins}</div>
+                                <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>מטבעות 🪙</div>
+                            </div>
+                        </div>
+
+                        <div className="border-t pt-4">
+                            <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'} mb-2`}>אחוז הצלחה</div>
+                            <div className="flex items-center gap-3">
+                                <div className="flex-1">
+                                    <ProgressBar current={stats.totalCorrect} total={stats.totalCorrect + stats.totalWrong || 1} darkMode={darkMode} />
+                                </div>
+                                <span className="font-bold text-blue-500">
+                                    {Math.round((stats.totalCorrect / (stats.totalCorrect + stats.totalWrong || 1)) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-2xl p-4 shadow-lg flex-1 overflow-y-auto`}>
+                        <h3 className="font-bold mb-3">🏆 הישגים ({stats.achievements.length}/{achievementsDef.length})</h3>
+                        <div className="grid grid-cols-2 gap-2">
+                            {achievementsDef.map(ach => {
+                                const unlocked = stats.achievements.includes(ach.id);
+                                return (
+                                    <div key={ach.id} className={`p-3 rounded-xl border-2 text-center ${unlocked ? 'border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20' : `border-gray-200 ${darkMode ? 'bg-gray-700' : 'bg-gray-50'} opacity-50`}`}>
+                                        <div className={`text-2xl ${unlocked ? '' : 'grayscale'}`}>{ach.icon}</div>
+                                        <div className={`text-xs font-bold ${unlocked ? 'text-yellow-700 dark:text-yellow-400' : darkMode ? 'text-gray-400' : 'text-gray-500'}`}>{ach.name}</div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const renderMenu = () => (
+                <div className={`max-w-md mx-auto p-4 animate-slide-up pb-10 ${darkMode ? 'text-white' : ''}`}>
+                    {/* Header with settings */}
+                    <div className="flex justify-between items-center mb-4">
+                        <button onClick={() => setDarkMode(!darkMode)} className={`p-2 rounded-full ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
+                            {darkMode ? '☀️' : '🌙'}
+                        </button>
+                        <button onClick={() => setSoundEnabled(!soundEnabled)} className={`p-2 rounded-full ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-md`}>
+                            {soundEnabled ? '🔊' : '🔇'}
+                        </button>
+                    </div>
+
+                    {/* Countdown */}
+                    <div className="mb-4">
+                        <ExamCountdown />
+                    </div>
+
+                    {/* Stats bar */}
+                    <StatsBar stats={stats} darkMode={darkMode} />
+
+                    <header className="text-center mb-4">
+                        <div className={`${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-3xl p-6 shadow-xl border-b-4 ${darkMode ? 'border-gray-700' : 'border-blue-200'}`}>
+                            <h1 className="text-3xl font-bold text-blue-600 mb-2">מתכוננים למבחן! 🏫</h1>
+                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-medium`}>Unit 1: At School</p>
+                        </div>
+                    </header>
+
+                    <div className="flex gap-2 mb-4">
+                        <button onClick={() => setMode('add-words')} className={`flex-1 ${darkMode ? 'bg-yellow-900/30 text-yellow-400 border-yellow-800' : 'bg-yellow-100 text-yellow-700 border-yellow-200'} font-bold py-3 rounded-xl border-2 flex justify-center items-center gap-2 hover:opacity-80 transition-colors`}>
+                            <span>➕</span>
+                            <span>הוסיפי מילים</span>
+                        </button>
+                        <button onClick={() => setMode('stats')} className={`flex-1 ${darkMode ? 'bg-purple-900/30 text-purple-400 border-purple-800' : 'bg-purple-100 text-purple-700 border-purple-200'} font-bold py-3 rounded-xl border-2 flex justify-center items-center gap-2 hover:opacity-80 transition-colors`}>
+                            <span>📊</span>
+                            <span>סטטיסטיקות</span>
+                        </button>
+                    </div>
+
+                    <div className="space-y-3">
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1`}>שלב 1: לומדים 📚</div>
+                        <button onClick={() => startGame('flashcards', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-blue-50 border-blue-100'} text-blue-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">📚 כל המילים</span>
+                            <span className="text-2xl">👀</span>
+                        </button>
+                        <button onClick={() => startGame('flashcards', 'extras')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-orange-50 border-orange-100'} text-orange-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">✨ מספרים וצבעים</span>
+                            <span className="text-2xl">🎨</span>
+                        </button>
+                        <button onClick={() => startGame('flashcards', 'phrases')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-purple-50 border-purple-100'} text-purple-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">💬 ביטויים ומשפטים</span>
+                            <span className="text-2xl">🗣️</span>
+                        </button>
+
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1 mt-4`}>שלב 2: משחקים 🎮</div>
+                        <button onClick={() => startGame('matching', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-green-50 border-green-100'} text-green-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">🧩 משחק התאמה</span>
+                            <span className="text-2xl">👆</span>
+                        </button>
+                        <button onClick={() => startGame('memory', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-pink-50 border-pink-100'} text-pink-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">🧠 משחק הזיכרון</span>
+                            <span className="text-2xl">🃏</span>
+                        </button>
+                        <button onClick={() => startGame('scramble', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-teal-50 border-teal-100'} text-teal-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">🔤 סידור אותיות</span>
+                            <span className="text-2xl">✍️</span>
+                        </button>
+                        <button onClick={() => startGame('typing', 'all')} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-cyan-50 border-cyan-100'} text-cyan-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">⌨️ הקלדה (כתיבה)</span>
+                            <span className="text-2xl">💻</span>
+                        </button>
+                        <button onClick={() => { startGame('listening', 'all'); }} className={`w-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-indigo-50 border-indigo-100'} text-indigo-600 font-bold py-4 px-6 rounded-2xl shadow-md border-2 flex items-center justify-between transition-all active:scale-95`}>
+                            <span className="text-lg">👂 משחק שמיעה</span>
+                            <span className="text-2xl">🔊</span>
+                        </button>
+
+                        <div className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} text-sm font-bold mr-2 mb-1 mt-4`}>שלב 3: נבחנים 🏆</div>
+                        <button onClick={() => startGame('quiz', 'all')} className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-blue-200 flex items-center justify-between transition-all active:scale-95">
+                            <span className="text-lg">📝 בחן את עצמך</span>
+                            <span className="text-2xl">✨</span>
+                        </button>
+                        <button onClick={() => startGame('timer', 'all')} className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-red-200 flex items-center justify-between transition-all active:scale-95">
+                            <span className="text-lg">⏱️ נגד השעון (60 שניות)</span>
+                            <span className="text-2xl">🚀</span>
+                        </button>
+                        {Object.keys(stats.wordStats).some(w => (stats.wordStats[w].wrong || 0) > (stats.wordStats[w].correct || 0)) && (
+                            <button onClick={() => startGame('quiz', 'difficult')} className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-purple-200 flex items-center justify-between transition-all active:scale-95">
+                                <span className="text-lg">🎯 תרגול מילים קשות</span>
+                                <span className="text-2xl">💪</span>
+                            </button>
+                        )}
+                    </div>
+                </div>
+            );
+
+            const renderFlashcards = () => {
+                const item = activeList[currentIndex];
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <span className={`${darkMode ? 'bg-blue-900 text-blue-300' : 'bg-blue-100 text-blue-800'} px-3 py-1 rounded-full text-sm font-bold`}>{currentIndex + 1} / {activeList.length}</span>
+                        </div>
+                        <ProgressBar current={currentIndex + 1} total={activeList.length} darkMode={darkMode} />
+                        <div className="flex-1 flex flex-col items-center justify-center mt-4">
+                            <div
+                                onClick={() => setShowTranslation(!showTranslation)}
+                                className={`w-full aspect-[4/5] ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-blue-200'} rounded-3xl shadow-xl border-b-8 flex flex-col items-center justify-center p-8 cursor-pointer active:scale-95 transition-transform relative overflow-hidden`}
+                            >
+                                <h2 className="english-text text-5xl font-bold text-blue-600 text-center mb-6 break-words w-full">{item.english}</h2>
+                                <button onClick={(e) => { e.stopPropagation(); speak(item.english); }} className={`mb-8 w-16 h-16 rounded-full ${darkMode ? 'bg-blue-900 text-blue-300' : 'bg-blue-50 text-blue-500'} flex items-center justify-center text-3xl hover:opacity-80 transition-colors`}>🔊</button>
+                                <div className={`transition-all duration-300 ${showTranslation ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'}`}>
+                                    <p className={`text-3xl font-bold ${darkMode ? 'text-gray-200' : 'text-gray-700'} text-center`}>{item.hebrew}</p>
+                                    {item.answer && <p className="text-green-500 text-lg mt-2 text-center" dir="ltr">{item.answer}</p>}
+                                </div>
+                                {!showTranslation && <p className={`absolute bottom-8 ${darkMode ? 'text-gray-500' : 'text-gray-400'} animate-pulse`}>לחצי כדי לראות תרגום</p>}
+                            </div>
+                        </div>
+                        <div className="flex gap-4 mt-6">
+                            <button onClick={() => { if (currentIndex > 0) { setCurrentIndex(c => c - 1); setShowTranslation(false); } }} disabled={currentIndex === 0} className={`flex-1 ${darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-200 text-gray-600'} py-4 rounded-xl font-bold disabled:opacity-30`}>הקודם</button>
+                            <button onClick={() => { if (currentIndex < activeList.length - 1) { setCurrentIndex(c => c + 1); setShowTranslation(false); } else { setMode('summary'); } }} className="flex-1 bg-blue-600 text-white py-4 rounded-xl font-bold shadow-lg">{currentIndex === activeList.length - 1 ? 'סיימתי!' : 'הבא'}</button>
+                        </div>
+                    </div>
+                );
+            };
+
+            const renderMemory = () => {
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <span className={`${darkMode ? 'bg-pink-900 text-pink-300' : 'bg-pink-100 text-pink-800'} px-3 py-1 rounded-full text-sm font-bold`}>זוגות: {solvedMemoryCards.length}/{memoryCards.length / 2}</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-3">
+                            {memoryCards.map((card, idx) => {
+                                const isFlipped = flippedCards.includes(card.id) || solvedMemoryCards.includes(card.matchId);
+                                const isSolved = solvedMemoryCards.includes(card.matchId);
+                                return (
+                                    <div key={idx} className="aspect-square perspective-1000" onClick={() => handleCardClick(card)}>
+                                        <div className={`relative w-full h-full text-center transition-transform duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}`}>
+                                            <div className={`absolute w-full h-full backface-hidden ${darkMode ? 'bg-gray-800 border-pink-800' : 'bg-white border-pink-200'} border-b-4 rounded-xl shadow-md flex items-center justify-center`}>
+                                                <span className="text-3xl">❓</span>
+                                            </div>
+                                            <div className={`absolute w-full h-full backface-hidden ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-xl shadow-md border-4 flex items-center justify-center rotate-y-180 ${isSolved ? 'border-green-400 bg-green-50 dark:bg-green-900/20' : 'border-pink-400'}`}>
+                                                <span className={`font-bold ${card.type === 'eng' ? 'english-text text-lg' : 'text-sm'} ${darkMode ? 'text-gray-200' : 'text-gray-800'} p-1 break-words`}>
+                                                    {card.content}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                );
+            };
+
+            const renderScramble = () => {
+                const item = activeList[currentIndex];
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <span className={`${darkMode ? 'bg-orange-900 text-orange-300' : 'bg-orange-100 text-orange-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
+                        </div>
+                        <ProgressBar current={currentIndex + 1} total={activeList.length} darkMode={darkMode} />
+
+                        <div className="text-center mb-8 mt-4">
+                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} mb-2`}>איך כותבים באנגלית?</p>
+                            <h2 className={`text-3xl font-bold ${darkMode ? 'text-gray-200' : 'text-gray-700'} mb-4`}>{item.hebrew}</h2>
+
+                            <div dir="ltr" className={`h-16 flex items-center justify-center gap-2 ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} rounded-2xl shadow-inner border-2 ${scrambleShake ? 'border-red-400 animate-shake' : ''} mb-4 px-2`}>
+                                {userScrambleAnswer.map((l, i) => (
+                                    <span key={i} className="english-text text-2xl font-bold text-blue-600 animate-bounce-in">{l.letter}</span>
+                                ))}
+                                {userScrambleAnswer.length === 0 && <span className={`${darkMode ? 'text-gray-500' : 'text-gray-300'} text-sm`}>הקישי על האותיות</span>}
+                            </div>
+
+                            <div className="flex justify-center gap-4">
+                                <button onClick={() => speak(item.english)} className={`p-2 ${darkMode ? 'bg-gray-700' : 'bg-gray-100'} rounded-full ${darkMode ? 'text-gray-300' : 'text-gray-500'} hover:opacity-80`}>🔊 רמז</button>
+                                <button onClick={handleScrambleUndo} className={`p-2 ${darkMode ? 'bg-gray-700' : 'bg-gray-100'} rounded-full text-red-500 hover:opacity-80 font-bold px-4`}>⌫ מחק</button>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap justify-center gap-3">
+                            {scrambleLetters.map((l) => (
+                                <button
+                                    key={l.id}
+                                    onClick={() => handleScrambleLetterClick(l)}
+                                    className={`w-12 h-12 ${darkMode ? 'bg-gray-800 border-orange-800' : 'bg-white border-orange-200'} border-b-4 rounded-xl text-xl font-bold text-orange-600 shadow-sm active:scale-95 english-text`}
+                                >
+                                    {l.letter}
+                                </button>
+                            ))}
+                        </div>
+
+                        <button
+                            onClick={checkScramble}
+                            disabled={userScrambleAnswer.length === 0}
+                            className="w-full mt-auto mb-4 bg-orange-500 text-white py-4 rounded-xl font-bold text-xl shadow-lg disabled:opacity-50 disabled:shadow-none"
+                        >
+                            בדיקה ✓
+                        </button>
+                        {feedback && <FeedbackModal isCorrect={feedback.correct} correctText={feedback.text} onClose={() => {}} soundEnabled={soundEnabled} />}
+                    </div>
+                );
+            };
+
+            const renderTyping = () => {
+                const item = activeList[currentIndex];
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <span className={`${darkMode ? 'bg-cyan-900 text-cyan-300' : 'bg-cyan-100 text-cyan-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
+                        </div>
+                        <ProgressBar current={currentIndex + 1} total={activeList.length} darkMode={darkMode} />
+
+                        <div className="text-center mb-6 mt-4">
+                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} mb-2`}>הקלידי באנגלית:</p>
+                            <h2 className={`text-3xl font-bold ${darkMode ? 'text-gray-200' : 'text-gray-700'} mb-4`}>{item.hebrew}</h2>
+                            <button onClick={() => speak(item.english)} className={`p-3 ${darkMode ? 'bg-gray-700' : 'bg-gray-100'} rounded-full ${darkMode ? 'text-gray-300' : 'text-gray-500'} hover:opacity-80 mb-4`}>🔊 שמעי רמז</button>
+                        </div>
+
+                        <div className="flex-1 flex flex-col items-center">
+                            <input
+                                type="text"
+                                value={typingInput}
+                                onChange={(e) => setTypingInput(e.target.value)}
+                                onKeyPress={(e) => e.key === 'Enter' && checkTyping()}
+                                placeholder="הקלידי כאן..."
+                                dir="ltr"
+                                autoFocus
+                                className={`w-full p-4 text-2xl text-center english-text ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'bg-white border-gray-200'} border-2 rounded-2xl shadow-lg ${typingShake ? 'animate-shake border-red-400' : 'focus:border-cyan-400'} outline-none`}
+                            />
+
+                            <p className={`mt-4 text-sm ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
+                                💡 טיפ: {item.english.length} אותיות
+                            </p>
+                        </div>
+
+                        <button
+                            onClick={checkTyping}
+                            disabled={!typingInput.trim()}
+                            className="w-full mt-auto mb-4 bg-cyan-500 text-white py-4 rounded-xl font-bold text-xl shadow-lg disabled:opacity-50"
+                        >
+                            בדיקה ✓
+                        </button>
+                        {feedback && <FeedbackModal isCorrect={feedback.correct} correctText={feedback.text} onClose={() => {}} soundEnabled={soundEnabled} />}
+                    </div>
+                );
+            };
+
+            const renderListening = () => {
+                const item = activeList[currentIndex];
+                const otherWords = allWords.filter(w => w.english !== item.english).sort(() => Math.random() - 0.5).slice(0, 3);
+                const options = [...otherWords, item].sort(() => Math.random() - 0.5);
+
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <span className={`${darkMode ? 'bg-indigo-900 text-indigo-300' : 'bg-indigo-100 text-indigo-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
+                        </div>
+                        <ProgressBar current={currentIndex + 1} total={activeList.length} darkMode={darkMode} />
+
+                        <div className={`${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-indigo-200'} rounded-3xl p-8 shadow-lg border-b-4 my-6 text-center`}>
+                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-400'} text-sm mb-4`}>הקשיבי למילה ובחרי את התרגום הנכון:</p>
+                            <button
+                                onClick={() => speak(item.english)}
+                                className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-5xl mx-auto shadow-lg hover:scale-105 transition-transform animate-pulse"
+                            >
+                                🔊
+                            </button>
+                            <p className={`mt-4 text-sm ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>לחצי להשמעה חוזרת</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3">
+                            {options.map((opt, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => handleListening(opt.hebrew)}
+                                    className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-indigo-50 border-transparent hover:border-indigo-300'} p-4 rounded-xl font-bold text-lg ${darkMode ? 'text-gray-200' : 'text-gray-700'} shadow-sm border-2 transition-all text-right`}
+                                >
+                                    {opt.hebrew}
+                                </button>
+                            ))}
+                        </div>
+                        {feedback && <FeedbackModal isCorrect={feedback.correct} correctText={feedback.text} onClose={() => {}} soundEnabled={soundEnabled} />}
+                    </div>
+                );
+            };
+
+            const renderMatching = () => {
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => setMode('menu')} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <h2 className="text-xl font-bold text-green-700">התאמות: {matchedPairs.length}/{matchingItems.eng.length}</h2>
+                        </div>
+                        <div className="flex gap-4 h-full overflow-y-auto pb-4">
+                            <div className="flex-1 flex flex-col gap-2">
+                                {matchingItems.eng.map(item => {
+                                    const isMatched = matchedPairs.includes(item.id);
+                                    const isSelected = selectedMatch?.item.id === item.id && selectedMatch?.type === 'eng';
+                                    return (
+                                        <button key={item.id} disabled={isMatched} onClick={() => handleMatch(item, 'eng')} className={`english-text h-20 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center transition-all shadow-sm border-b-4 ${isMatched ? 'opacity-0' : 'opacity-100'} ${isSelected ? 'bg-blue-500 text-white border-blue-700 transform scale-105' : `${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}`}>{item.english}</button>
+                                    );
+                                })}
+                            </div>
+                            <div className="flex-1 flex flex-col gap-2">
+                                {matchingItems.heb.map(item => {
+                                    const isMatched = matchedPairs.includes(item.id);
+                                    const isSelected = selectedMatch?.item.id === item.id && selectedMatch?.type === 'heb';
+                                    return (
+                                        <button key={item.id} disabled={isMatched} onClick={() => handleMatch(item, 'heb')} className={`h-20 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center text-center px-1 transition-all shadow-sm border-b-4 ${isMatched ? 'opacity-0' : 'opacity-100'} ${isSelected ? 'bg-green-500 text-white border-green-700 transform scale-105' : `${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} ${darkMode ? 'text-gray-200' : 'text-gray-700'}`}`}>{item.hebrew}</button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+
+            const renderQuiz = () => {
+                const item = activeList[currentIndex];
+                const otherWords = allWords.filter(w => w.english !== item.english).sort(() => Math.random() - 0.5).slice(0, 3);
+                const options = [...otherWords, item].sort(() => Math.random() - 0.5);
+
+                return (
+                    <div className={`h-screen flex flex-col p-4 max-w-md mx-auto ${darkMode ? 'text-white' : ''}`}>
+                        <div className="flex justify-between items-center mb-4">
+                            <button onClick={() => { if(timerRef.current) clearInterval(timerRef.current); setMode('menu'); }} className={`${darkMode ? 'text-gray-400' : 'text-gray-500'} font-bold`}>✕ יציאה</button>
+                            <div className="flex items-center gap-2">
+                                {timerMode && (
+                                    <span className={`px-3 py-1 rounded-full text-sm font-bold ${timeLeft <= 10 ? 'bg-red-100 text-red-600 animate-pulse' : 'bg-gray-100 text-gray-600'}`}>
+                                        ⏱️ {timeLeft}
+                                    </span>
+                                )}
+                                <span className={`${darkMode ? 'bg-yellow-900 text-yellow-300' : 'bg-yellow-100 text-yellow-800'} px-3 py-1 rounded-full text-sm font-bold`}>ניקוד: {score}</span>
+                            </div>
+                        </div>
+                        <ProgressBar current={currentIndex + 1} total={activeList.length} darkMode={darkMode} />
+
+                        <div className={`${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-indigo-200'} rounded-3xl p-8 shadow-lg border-b-4 my-6 text-center`}>
+                            <p className={`${darkMode ? 'text-gray-400' : 'text-gray-400'} text-sm mb-2`}>מה הפירוש של:</p>
+                            <h2 className="english-text text-4xl font-bold text-indigo-600 mb-4">{item.english}</h2>
+                            <button onClick={() => speak(item.english)} className={`inline-block p-2 ${darkMode ? 'bg-indigo-900 text-indigo-300' : 'bg-indigo-50 text-indigo-400'} rounded-full`}>🔊 השמעה</button>
+                        </div>
+                        <div className="grid grid-cols-1 gap-3">
+                            {options.map((opt, idx) => (
+                                <button key={idx} onClick={() => handleMultipleChoice(opt.hebrew)} className={`${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700 hover:border-indigo-500' : 'bg-white hover:bg-indigo-50 border-transparent hover:border-indigo-300'} p-4 rounded-xl font-bold text-lg ${darkMode ? 'text-gray-200' : 'text-gray-700'} shadow-sm border-2 transition-all text-right`}>{opt.hebrew}</button>
+                            ))}
+                        </div>
+                        {feedback && <FeedbackModal isCorrect={feedback.correct} correctText={feedback.text} onClose={() => {}} soundEnabled={soundEnabled} />}
+                    </div>
+                );
+            };
+
+            const renderSummary = () => {
+                const percentage = Math.round((score / (currentIndex + 1)) * 100) || 0;
+                const isPerfect = gameErrors === 0 && currentIndex > 0;
+
+                return (
+                    <div className={`h-screen flex flex-col items-center justify-center p-6 ${darkMode ? 'bg-gray-900' : 'bg-white'} max-w-md mx-auto relative overflow-hidden ${darkMode ? 'text-white' : ''}`}>
+                        <div className={`absolute inset-0 ${darkMode ? 'opacity-20' : 'opacity-50'}`} style={{backgroundImage: "url('https://www.transparenttextures.com/patterns/confetti.png')"}}></div>
+                        <div className="z-10 text-center animate-bounce-in">
+                            <span className="text-8xl block mb-4">{isPerfect ? '👑' : percentage >= 70 ? '🏆' : '💪'}</span>
+                            <h2 className="text-4xl font-bold text-blue-600 mb-2">
+                                {isPerfect ? 'מושלם!' : percentage >= 70 ? 'כל הכבוד!' : 'יופי, ממשיכים!'}
+                            </h2>
+                            <p className={`text-xl ${darkMode ? 'text-gray-400' : 'text-gray-500'} mb-4`}>סיימת את התרגול</p>
+
+                            <div className="flex justify-center gap-4 mb-6">
+                                <div className={`${darkMode ? 'bg-green-900/30' : 'bg-green-50'} px-4 py-2 rounded-xl`}>
+                                    <div className="text-2xl font-bold text-green-500">{score}</div>
+                                    <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>נכונות</div>
+                                </div>
+                                <div className={`${darkMode ? 'bg-blue-900/30' : 'bg-blue-50'} px-4 py-2 rounded-xl`}>
+                                    <div className="text-2xl font-bold text-blue-500">{percentage}%</div>
+                                    <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>הצלחה</div>
+                                </div>
+                                <div className={`${darkMode ? 'bg-yellow-900/30' : 'bg-yellow-50'} px-4 py-2 rounded-xl`}>
+                                    <div className="text-2xl font-bold text-yellow-500">+{score * 10}</div>
+                                    <div className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>מטבעות</div>
+                                </div>
+                            </div>
+
+                            {isPerfect && (
+                                <div className={`${darkMode ? 'bg-yellow-900/30 border-yellow-700' : 'bg-yellow-50 border-yellow-200'} px-4 py-2 rounded-xl border mb-6`}>
+                                    <span className="text-yellow-600 font-bold">🌟 בונוס משחק מושלם: +50 מטבעות!</span>
+                                </div>
+                            )}
+
+                            <button onClick={() => setMode('menu')} className="w-full bg-blue-600 text-white py-4 px-8 rounded-2xl font-bold text-xl shadow-lg hover:bg-blue-700 transition-colors">
+                                חזרה לתפריט הראשי
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            // Achievement popup
+            const achievementPopup = newAchievement && (
+                <AchievementPopup achievement={newAchievement} onClose={() => setNewAchievement(null)} />
+            );
+
+            switch(mode) {
+                case 'flashcards': return <>{renderFlashcards()}{achievementPopup}</>;
+                case 'quiz':
+                case 'timer': return <>{renderQuiz()}{achievementPopup}</>;
+                case 'matching': return <>{renderMatching()}{achievementPopup}</>;
+                case 'memory': return <>{renderMemory()}{achievementPopup}</>;
+                case 'scramble': return <>{renderScramble()}{achievementPopup}</>;
+                case 'typing': return <>{renderTyping()}{achievementPopup}</>;
+                case 'listening': return <>{renderListening()}{achievementPopup}</>;
+                case 'summary': return <>{renderSummary()}{achievementPopup}</>;
+                case 'add-words': return <>{renderAddWords()}{achievementPopup}</>;
+                case 'stats': return <>{renderStats()}{achievementPopup}</>;
+                default: return <>{renderMenu()}{achievementPopup}</>;
+            }
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
